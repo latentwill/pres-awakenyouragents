@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "deck",
+  "title": "openclaw-hermes-slides/en/slide-13.html",
+  "entry": "openclaw-hermes-slides/en/slide-13.html",
+  "renderer": "deck-html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-08-27T10:37:19.748Z",
+  "updatedAt": "2026-08-27T10:37:19.748Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

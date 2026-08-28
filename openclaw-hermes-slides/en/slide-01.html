@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<style>
+/* === AWAKEN THE AGENT DECK — FUTURISTIC GAME UI === */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@500;700;900&display=swap');
+
+:root {
+  --bg: #F7FAFF;
+  --bg2: #EEF4FF;
+  --panel: #FFFFFF;
+  --panel2: #F8FBFF;
+  --border: #D7E2F3;
+  --border-glow: #91B5E8;
+  --orange: #FF6B1A;
+  --orange-glow: #FF8A3D;
+  --cyan: #087EA4;
+  --cyan-glow: #0E7490;
+  --accent: #1B7A99;
+  --purple: #9D4EFF;
+  --green: #00FF94;
+  --dusk: oklch(54.5% 0.075 259);
+  --pink: #FF4E9C;
+  --amber: #FFB800;
+  --white: #0B1324;
+  --text: #1B2A41;
+  --text-dim: #64748B;
+  --text-muted: #8090A6;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  width: 1280px; height: 720px;
+  overflow: hidden;
+  font-family: 'Rajdhani', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.slide {
+  width: 1280px; height: 720px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* === BACKGROUND GRID === */
+.grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(145,181,232,0.24) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(145,181,232,0.24) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.22;
+}
+.grid-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(247,250,255,0.92) 75%);
+}
+
+/* === CORNER BRACKETS === */
+.corner {
+  position: absolute; width: 32px; height: 32px;
+  border-color: var(--border-glow);
+  border-style: solid;
+}
+.corner.tl { top: 48px; left: 20px; border-width: 2px 0 0 2px; }
+.corner.tr { top: 48px; right: 20px; border-width: 2px 2px 0 0; }
+.corner.bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+.corner.br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+/* === TOP BAR === */
+.topbar {
+  position: absolute; top: 0; left: 0; right: 0; height: 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  background: rgba(255,255,255,0.96);
+  border-bottom: 1px solid var(--border);
+}
+.topbar .brand {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 3px; color: var(--white);
+  text-transform: uppercase;
+}
+.topbar .nav {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px; color: var(--text-dim);
+  letter-spacing: 2px; text-transform: uppercase;
+}
+.topbar .page-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px; color: var(--cyan);
+  font-weight: 700;
+}
+
+/* === TITLES === */
+.title-area {
+  position: absolute; top: 60px; left: 48px; right: 48px;
+}
+.title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 40px; font-weight: 900;
+  color: var(--white);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.title .accent { color: var(--accent); }
+/* === PANELS === */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  position: relative;
+  box-shadow: 0 10px 24px rgba(12,28,54,0.08);
+}
+.panel.accent-left { border-color: var(--accent); }
+.panel.accent-cyan { border-color: var(--accent); }
+.panel.accent-purple { border-color: var(--accent); }
+.panel.accent-green { border-color: var(--accent); }
+.panel.accent-dusk { border-color: var(--accent); }
+.panel.accent-pink { border-color: var(--accent); }
+
+.panel-body {
+  padding: 18px 20px;
+  font-size: 17px; line-height: 1.52;
+  color: var(--text);
+}
+
+.repo-link {
+  display: inline-block;
+  margin-top: 18px;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.repo-link:hover { color: var(--accent); }
+
+/* === STATS === */
+.stat-block {
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 32px; font-weight: 900;
+}
+.stat-label {
+  font-size: 10px; color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px; margin-top: 2px;
+}
+
+/* === ARROW === */
+.arrow {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  font-size: 28px;
+}
+
+/* === HELPER === */
+.flex-row { display: flex; gap: 16px; }
+.col { flex: 1; }
+</style>
+<title>Slide 01 — Cover</title>
+</head>
+<body>
+<div class="slide">
+
+<img src="../hermes-moon-composite-left-larger-awaken-agent-large-mandarin.png" alt="Hermes floating above the river, facing the lobster under a full moon" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,250,255,0.30) 0%,rgba(247,250,255,0.00) 30%,rgba(10,14,26,0.00) 70%,rgba(247,250,255,0.22) 100%);"></div>
+<div class="corner tl" style="border-color:rgba(27,122,153,0.65);"></div>
+<div class="corner tr" style="border-color:rgba(27,122,153,0.65);"></div>
+<div class="corner bl" style="border-color:rgba(27,122,153,0.65);"></div>
+<div class="corner br" style="border-color:rgba(27,122,153,0.65);"></div>
+<div class="topbar" style="background:linear-gradient(180deg,rgba(11,19,36,0.88) 0%,rgba(11,19,36,0.55) 60%,transparent 100%);">
+  <span class="brand" style="font-size:12px;color:#EBFAFF;text-shadow:0 1px 10px rgba(8,16,30,0.60);">◆ AWAKEN THE AGENT</span>
+  <span class="nav" style="color:#B9C6DB;">// Intro</span>
+  <span class="page-num" style="color:#CFEFFA;text-shadow:0 1px 8px rgba(8,16,30,0.55);">01 / 24</span>
+</div>
+
+</div>
+</body>
+</html>

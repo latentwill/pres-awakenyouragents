@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<style>
+/* === AWAKEN THE AGENT DECK — FUTURISTIC GAME UI === */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@500;700;900&display=swap');
+
+:root {
+  --bg: #F7FAFF;
+  --bg2: #EEF4FF;
+  --panel: #FFFFFF;
+  --panel2: #F8FBFF;
+  --border: #D7E2F3;
+  --border-glow: #91B5E8;
+  --orange: #FF6B1A;
+  --orange-glow: #FF8A3D;
+  --cyan: #087EA4;
+  --cyan-glow: #0E7490;
+  --accent: #1B7A99;
+  --purple: #9D4EFF;
+  --green: #00FF94;
+  --dusk: oklch(54.5% 0.075 259);
+  --pink: #FF4E9C;
+  --amber: #FFB800;
+  --white: #0B1324;
+  --text: #1B2A41;
+  --text-dim: #64748B;
+  --text-muted: #8090A6;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  width: 1280px; height: 720px;
+  overflow: hidden;
+  font-family: 'Rajdhani', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.slide {
+  width: 1280px; height: 720px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* === BACKGROUND GRID === */
+.grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(145,181,232,0.24) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(145,181,232,0.24) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.22;
+}
+.grid-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(247,250,255,0.92) 75%);
+}
+
+/* === CORNER BRACKETS === */
+.corner {
+  position: absolute; width: 32px; height: 32px;
+  border-color: var(--border-glow);
+  border-style: solid;
+}
+.corner.tl { top: 48px; left: 20px; border-width: 2px 0 0 2px; }
+.corner.tr { top: 48px; right: 20px; border-width: 2px 2px 0 0; }
+.corner.bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+.corner.br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+/* === TOP BAR === */
+.topbar {
+  position: absolute; top: 0; left: 0; right: 0; height: 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  background: rgba(255,255,255,0.96);
+  border-bottom: 1px solid var(--border);
+}
+.topbar .brand {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 3px; color: var(--white);
+  text-transform: uppercase;
+}
+.topbar .nav {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px; color: var(--text-dim);
+  letter-spacing: 2px; text-transform: uppercase;
+}
+.topbar .page-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px; color: var(--cyan);
+  font-weight: 700;
+}
+
+/* === TITLES === */
+.title-area {
+  position: absolute; top: 60px; left: 48px; right: 48px;
+}
+.title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 40px; font-weight: 900;
+  color: var(--white);
+  letter-spacing: 2.5px;
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+.title .accent { color: var(--accent); }
+.title-zh {
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 20px; font-weight: 700;
+  color: #1B7A99;
+  letter-spacing: 3px;
+  margin-top: 6px;
+}
+/* === PANELS === */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  position: relative;
+  box-shadow: 0 10px 24px rgba(12,28,54,0.08);
+}
+.panel.accent-left { border-color: var(--accent); }
+.panel.accent-cyan { border-color: var(--accent); }
+.panel.accent-purple { border-color: var(--accent); }
+.panel.accent-green { border-color: var(--accent); }
+.panel.accent-dusk { border-color: var(--accent); }
+.panel.accent-pink { border-color: var(--accent); }
+
+.panel-body {
+  padding: 18px 20px;
+  font-size: 17px; line-height: 1.52;
+  color: var(--text);
+}
+
+.repo-link {
+  display: inline-block;
+  margin-top: 18px;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.repo-link:hover { color: var(--accent); }
+
+/* === STATS === */
+.stat-block {
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 32px; font-weight: 900;
+}
+.stat-label {
+  font-size: 10px; color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px; margin-top: 2px;
+}
+
+/* === ARROW === */
+.arrow {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  font-size: 28px;
+}
+
+/* === HELPER === */
+.flex-row { display: flex; gap: 16px; }
+.col { flex: 1; }
+
+/* === ART === */
+.kb-flourish { position:absolute; left:640px; top:210px; height:445px; z-index:1; }
+.kb-flourish img { display:block; height:100%; width:auto; filter:drop-shadow(0 12px 20px rgba(8,44,66,0.28)); }
+.kb-copy { position:absolute; top:166px; left:48px; width:560px; z-index:2; }
+.kb-copy p { margin:0 0 10px; font-size:15.5px; line-height:1.4; color:var(--text); }
+.kb-copy strong { font-weight:700; color:var(--white); }
+.kb-vs { margin-top:8px; padding-top:14px; border-top:1px solid var(--border); font-size:15.5px; line-height:1.45; color:var(--text); }
+.kb-vs strong { font-weight:700; color:var(--white); }
+.kb-vs em { font-style:italic; }
+.kb-vs .kb-hero { color:var(--accent); font-weight:600; }
+</style>
+<title>Slide 21 — Kanban</title>
+</head>
+<body>
+<div class="slide">
+
+<div class="grid-bg"></div>
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="topbar"><span class="brand">◆ AWAKEN THE AGENT</span><span class="nav">// Usage</span><span class="page-num">21 / 24</span></div>
+<div class="title-area"><div class="title"><span class="accent">Kanban</span></div><div class="title-zh">看板</div></div>
+
+<div class="kb-copy" data-od-id="kanban-copy">
+  <p><strong>Hermes Kanban</strong> is a persistent task board built directly into Hermes for organizing work between you and your agents. Tasks move through <strong>Triage → Todo → Ready → In Progress → Blocked → Done</strong>, giving you a visual way to see what your agents are working on and where they need help.</p>
+  <p>Drop a rough idea into <strong>Triage</strong> and Hermes can automatically break it into smaller tasks, determine dependencies, and assign those tasks to the appropriate specialized agents. Workers can leave comments, report progress, attach results, block tasks when they need human input, and hand work between one another.</p>
+  <p><strong>Why use it?</strong> Kanban is ideal for work that is too large for a single conversation: building software, conducting research, running business processes, or coordinating several specialized agents. Unlike temporary subagents, the board is <strong>persistent</strong>—tasks and their history survive individual agent sessions and restarts.</p>
+  <div class="kb-vs"><strong>Subagent</strong> → <em>“Go answer this question and come back.”</em><br><strong>Kanban</strong> → <span class="kb-hero"><em>“Here is a project. Organize it and get it done.”</em></span></div>
+</div>
+
+<div class="kb-flourish" data-od-id="art-flourish4">
+  <img src="../art-flourish4.png" alt="Abstract flourish artwork">
+</div>
+
+</div>
+</body>
+</html>

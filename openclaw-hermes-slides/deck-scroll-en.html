@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awaken the Agent — Scrollable Deck</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #F7FAFF;
+  --panel: #FFFFFF;
+  --line: #D7E2F3;
+  --orange: #FF6B1A;
+  --cyan: #087EA4;
+  --accent: #1B7A99;
+  --white: #0B1324;
+  --text: #1B2A41;
+  --muted: #64748B;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Rajdhani', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  color: var(--text);
+  background:
+    linear-gradient(rgba(145,181,232,0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(145,181,232,0.22) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%, rgba(8,126,164,0.10), transparent 36rem),
+    var(--bg);
+  background-size: 48px 48px, 48px 48px, auto, auto;
+}
+
+.deck {
+  width: min(100% - 48px, 1320px);
+  margin: 0 auto;
+  padding: 36px 0 72px;
+}
+
+.deck-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 4px 28px;
+}
+
+.deck-title {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.deck-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.lang-toggle {
+  display: flex;
+  gap: 14px;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.lang-toggle a {
+  text-decoration: none;
+  color: var(--text-dim);
+}
+
+.lang-toggle a.active {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.lang-toggle a:hover {
+  color: var(--accent);
+}
+
+.deck-meta {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.slide-shell {
+  margin: 0 0 52px;
+}
+
+.slide-shell:last-child {
+  margin-bottom: 0;
+}
+
+.slide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 34px;
+  padding: 0 2px;
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.slide-bar a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+.slide-bar a:hover {
+  color: var(--white);
+}
+
+.slide-viewport {
+  --scale: 1;
+  width: 100%;
+  max-width: 1280px;
+  height: 720px;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 1px rgba(8,126,164,0.10), 0 18px 36px rgba(12,28,54,0.12);
+}
+
+.slide-viewport iframe {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1280px;
+  height: 720px;
+  border: 0;
+  transform: scale(var(--scale));
+  transform-origin: top left;
+  background: #FFFFFF;
+}
+
+@media (max-width: 720px) {
+  .deck {
+    width: min(100% - 24px, 1320px);
+    padding-top: 24px;
+  }
+
+  .deck-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body>
+<main class="deck">
+  <header class="deck-header">
+    <h1 class="deck-title"><span>Awaken</span> The Agent</h1>
+    <div class="deck-side">
+      <nav class="lang-toggle">
+        <a href="#" class="active">ENG</a>
+        <a href="#">TW</a>
+      </nav>
+      <div class="deck-meta">Scrollable HTML deck &middot; 24 slides</div>
+    </div>
+  </header>
+
+  <section class="slide-shell" id="slide-01">
+    <div class="slide-bar"><span>01 / 24</span><a href="en/slide-01.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 01 — Cover" src="en/slide-01.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-02">
+    <div class="slide-bar"><span>02 / 24</span><a href="en/slide-02.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 02 — What is an Agent" src="en/slide-02.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-03">
+    <div class="slide-bar"><span>03 / 24</span><a href="en/slide-03.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 03 — Why An Agent?" src="en/slide-03.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-04">
+    <div class="slide-bar"><span>04 / 24</span><a href="en/slide-04.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 04 — Local, Cloud, Or VPS?" src="en/slide-04.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-05">
+    <div class="slide-bar"><span>05 / 24</span><a href="en/slide-05.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 05 — VPS Providers" src="en/slide-05.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-06">
+    <div class="slide-bar"><span>06 / 24</span><a href="en/slide-06.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 06 — Models" src="en/slide-06.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-07">
+    <div class="slide-bar"><span>07 / 24</span><a href="en/slide-07.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 07 — Necessary Tools" src="en/slide-07.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-08">
+    <div class="slide-bar"><span>08 / 24</span><a href="en/slide-08.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 08 — GitHub" src="en/slide-08.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-09">
+    <div class="slide-bar"><span>09 / 24</span><a href="en/slide-09.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 09 — Backblaze" src="en/slide-09.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-10">
+    <div class="slide-bar"><span>10 / 24</span><a href="en/slide-10.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 10 — 1Password / Bitwarden" src="en/slide-10.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-11">
+    <div class="slide-bar"><span>11 / 24</span><a href="en/slide-11.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 11 — SSH" src="en/slide-11.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-12">
+    <div class="slide-bar"><span>12 / 24</span><a href="en/slide-12.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 12 — Tailscale" src="en/slide-12.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-13">
+    <div class="slide-bar"><span>13 / 24</span><a href="en/slide-13.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 13 — Browser &amp; Search" src="en/slide-13.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-14">
+    <div class="slide-bar"><span>14 / 24</span><a href="en/slide-14.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 14 — How To Use It" src="en/slide-14.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-15">
+    <div class="slide-bar"><span>15 / 24</span><a href="en/slide-15.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 15 — Skills" src="en/slide-15.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-16">
+    <div class="slide-bar"><span>16 / 24</span><a href="en/slide-16.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 16 — Channels" src="en/slide-16.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-17">
+    <div class="slide-bar"><span>17 / 24</span><a href="en/slide-17.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 17 — Cron Jobs" src="en/slide-17.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-18">
+    <div class="slide-bar"><span>18 / 24</span><a href="en/slide-18.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 18 — Coding" src="en/slide-18.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-19">
+    <div class="slide-bar"><span>19 / 24</span><a href="en/slide-19.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 19 — Setting Up Apps &amp; Websites" src="en/slide-19.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-20">
+    <div class="slide-bar"><span>20 / 24</span><a href="en/slide-20.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 20 — Research" src="en/slide-20.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-21">
+    <div class="slide-bar"><span>21 / 24</span><a href="en/slide-21.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 22 — Bots" src="en/slide-22.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-22">
+    <div class="slide-bar"><span>22 / 24</span><a href="en/slide-22.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 23 — Council" src="en/slide-23.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-23">
+    <div class="slide-bar"><span>23 / 24</span><a href="en/slide-23.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 21 — Kanban" src="en/slide-21.html"></iframe></div>
+  </section>
+  <section class="slide-shell" id="slide-24">
+    <div class="slide-bar"><span>24 / 24</span><a href="en/slide-24.html">open</a></div>
+    <div class="slide-viewport"><iframe title="Slide 24 — Outro" src="en/slide-24.html"></iframe></div>
+  </section>
+</main>
+
+<script>
+const slideWidth = 1280;
+const slideHeight = 720;
+
+function fitSlide(viewport) {
+  const scale = Math.min(1, viewport.clientWidth / slideWidth);
+  viewport.style.setProperty('--scale', scale);
+  viewport.style.height = `${Math.round(slideHeight * scale)}px`;
+}
+
+const viewports = Array.from(document.querySelectorAll('.slide-viewport'));
+const resizeObserver = new ResizeObserver(entries => {
+  for (const entry of entries) fitSlide(entry.target);
+});
+
+for (const viewport of viewports) {
+  fitSlide(viewport);
+  resizeObserver.observe(viewport);
+}
+</script>
+
+<script type="application/json" id="speaker-notes">
+[]
+</script>
+</body>
+</html>

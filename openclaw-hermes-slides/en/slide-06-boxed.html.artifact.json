@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "deck",
+  "title": "openclaw-hermes-slides/en/slide-06-boxed.html",
+  "entry": "openclaw-hermes-slides/en/slide-06-boxed.html",
+  "renderer": "deck-html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-08-28T05:07:07.375Z",
+  "updatedAt": "2026-08-28T05:07:07.375Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

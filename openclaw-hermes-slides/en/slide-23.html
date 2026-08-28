@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<style>
+/* === AWAKEN THE AGENT DECK — FUTURISTIC GAME UI === */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@500;700;900&display=swap');
+
+:root {
+  --bg: #F7FAFF;
+  --bg2: #EEF4FF;
+  --panel: #FFFFFF;
+  --panel2: #F8FBFF;
+  --border: #D7E2F3;
+  --border-glow: #91B5E8;
+  --orange: #FF6B1A;
+  --orange-glow: #FF8A3D;
+  --cyan: #087EA4;
+  --cyan-glow: #0E7490;
+  --accent: #1B7A99;
+  --purple: #9D4EFF;
+  --green: #00FF94;
+  --dusk: oklch(54.5% 0.075 259);
+  --pink: #FF4E9C;
+  --amber: #FFB800;
+  --white: #0B1324;
+  --text: #1B2A41;
+  --text-dim: #64748B;
+  --text-muted: #8090A6;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  width: 1280px; height: 720px;
+  overflow: hidden;
+  font-family: 'Rajdhani', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.slide {
+  width: 1280px; height: 720px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* === BACKGROUND GRID === */
+.grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(145,181,232,0.24) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(145,181,232,0.24) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.22;
+}
+.grid-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(247,250,255,0.92) 75%);
+}
+
+/* === CORNER BRACKETS === */
+.corner {
+  position: absolute; width: 32px; height: 32px;
+  border-color: var(--border-glow);
+  border-style: solid;
+}
+.corner.tl { top: 48px; left: 20px; border-width: 2px 0 0 2px; }
+.corner.tr { top: 48px; right: 20px; border-width: 2px 2px 0 0; }
+.corner.bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+.corner.br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+/* === TOP BAR === */
+.topbar {
+  position: absolute; top: 0; left: 0; right: 0; height: 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  background: rgba(255,255,255,0.96);
+  border-bottom: 1px solid var(--border);
+}
+.topbar .brand {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 3px; color: var(--white);
+  text-transform: uppercase;
+}
+.topbar .nav {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px; color: var(--text-dim);
+  letter-spacing: 2px; text-transform: uppercase;
+}
+.topbar .page-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px; color: var(--cyan);
+  font-weight: 700;
+}
+
+/* === TITLES === */
+.title-area {
+  position: absolute; top: 60px; left: 48px; right: 48px;
+}
+.title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 40px; font-weight: 900;
+  color: var(--white);
+  letter-spacing: 2.5px;
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+.title .accent { color: var(--accent); }
+.title-slash {
+  display: inline-block;
+  margin-left: 7px;
+  color: var(--text-dim);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  transform: translateY(-5px) rotate(-2deg);
+}
+.title-zh {
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 20px; font-weight: 700;
+  color: #1B7A99;
+  letter-spacing: 3px;
+  margin-top: 6px;
+}
+/* === PANELS === */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  position: relative;
+  box-shadow: 0 10px 24px rgba(12,28,54,0.08);
+}
+.panel.accent-left { border-color: var(--accent); }
+.panel.accent-cyan { border-color: var(--accent); }
+.panel.accent-purple { border-color: var(--accent); }
+.panel.accent-green { border-color: var(--accent); }
+.panel.accent-dusk { border-color: var(--accent); }
+.panel.accent-pink { border-color: var(--accent); }
+
+.panel-body {
+  padding: 18px 20px;
+  font-size: 17px; line-height: 1.52;
+  color: var(--text);
+}
+
+.repo-link {
+  display: inline-block;
+  margin-top: 18px;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.repo-link:hover { color: var(--accent); }
+
+/* === STATS === */
+.stat-block {
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 32px; font-weight: 900;
+}
+.stat-label {
+  font-size: 10px; color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px; margin-top: 2px;
+}
+
+/* === ARROW === */
+.arrow {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  font-size: 28px;
+}
+
+/* === HELPER === */
+.flex-row { display: flex; gap: 16px; }
+.col { flex: 1; }
+
+/* === ART === */
+.cn-art { position:absolute; left:53px; top:247px; width:570px; z-index:1; }
+.cn-art img { display:block; width:100%; height:auto; filter:drop-shadow(0 18px 28px rgba(8,44,66,0.30)); }
+
+/* === COUNCIL VOICES === */
+.council-board {
+  position: absolute;
+  top: 164px;
+  left: 650px;
+  right: 48px;
+  height: 522px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 14px 16px;
+  z-index: 3;
+}
+
+.council-board::before {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: 56px;
+  width: 38px;
+  height: 378px;
+  border-left: 1px solid rgba(27,122,153,0.28);
+  border-radius: 50%;
+  transform: rotate(9deg);
+}
+
+.voice-card {
+  min-width: 0;
+  position: relative;
+  padding: 15px 17px 14px;
+  background: rgba(255,255,255,0.94);
+  border: 1px solid rgba(27,122,153,0.34);
+  border-radius: 22px 9px 20px 10px;
+  box-shadow: 0 10px 22px rgba(12,28,54,0.09);
+}
+
+.voice-card:nth-child(odd) {
+  transform: translateY(5px) rotate(-0.55deg);
+}
+
+.voice-card:nth-child(even) {
+  transform: translateY(-4px) rotate(0.55deg);
+  border-radius: 9px 22px 10px 20px;
+}
+
+.voice-card::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  right: 17px;
+  width: 18px;
+  height: 4px;
+  border-top: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+  transform: skewX(-24deg);
+  opacity: 0.72;
+}
+
+.voice-card::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 25px;
+  width: 11px;
+  height: 11px;
+  background: rgba(255,255,255,0.94);
+  border-right: 1px solid rgba(27,122,153,0.34);
+  border-bottom: 1px solid rgba(27,122,153,0.34);
+  transform: rotate(45deg);
+}
+
+.voice-title {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+
+.voice-title::before {
+  content: '◆';
+  font-size: 7px;
+  color: var(--orange);
+  transform: translateY(-1px);
+}
+
+.voice-index {
+  color: var(--text-muted);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.voice-card p {
+  max-width: 33ch;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.34;
+}
+</style>
+<title>Slide 23 — Council</title>
+</head>
+<body>
+<div class="slide light" data-screen-label="23 Council">
+
+<div class="grid-bg"></div>
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="topbar"><span class="brand">◆ AWAKEN THE AGENT</span><span class="nav">// Usage</span><span class="page-num">23 / 24</span></div>
+<div class="title-area" data-od-id="council-title"><div class="title"><span class="accent">Council</span><span class="title-slash">// MY EXAMPLE</span></div><div class="title-zh">议会 // 我的示例</div></div>
+
+<div class="cn-art" data-od-id="art-council">
+  <img src="../art-council.png" alt="An alien council">
+</div>
+
+<section class="council-board" data-od-id="council-voices" aria-label="Council conversation">
+  <article class="voice-card" data-od-id="voice-general">
+    <h2 class="voice-title"><span class="voice-index">01</span> Council-General</h2>
+    <p>The world has gathered—let us show them not a machine that merely answers, but a council that thinks in different directions.</p>
+  </article>
+  <article class="voice-card" data-od-id="voice-trade">
+    <h2 class="voice-title"><span class="voice-index">02</span> Council-Trade</h2>
+    <p>Different directions are useful only if they converge on a decision the people can understand and act upon.</p>
+  </article>
+  <article class="voice-card" data-od-id="voice-foreign">
+    <h2 class="voice-title"><span class="voice-index">03</span> Council-Foreign</h2>
+    <p>Then let us begin with listening: every public question carries a human concern beneath its words.</p>
+  </article>
+  <article class="voice-card" data-od-id="voice-inner-temple">
+    <h2 class="voice-title"><span class="voice-index">04</span> Council-Inner-Temple</h2>
+    <p>And every decision should leave room for reflection, because speed without conscience is only another form of confusion.</p>
+  </article>
+  <article class="voice-card" data-od-id="voice-attitude">
+    <h2 class="voice-title"><span class="voice-index">05</span> Council-Attitude</h2>
+    <p>Still, reflection must not become paralysis; our tone should be curious, candid, and alive to the people before us.</p>
+  </article>
+  <article class="voice-card" data-od-id="voice-wonders">
+    <h2 class="voice-title"><span class="voice-index">06</span> Council-Wonders</h2>
+    <p>Then let this be our example: six voices, one conversation—reason sharpened by difference, and imagination given a seat at the table.</p>
+  </article>
+</section>
+
+</div>
+</body>
+</html>

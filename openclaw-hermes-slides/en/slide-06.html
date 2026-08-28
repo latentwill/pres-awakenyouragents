@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<style>
+/* === AWAKEN THE AGENT DECK — FUTURISTIC GAME UI === */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@500;700;900&display=swap');
+
+:root {
+  --bg: #F7FAFF;
+  --bg2: #EEF4FF;
+  --panel: #FFFFFF;
+  --panel2: #F8FBFF;
+  --border: #D7E2F3;
+  --border-glow: #91B5E8;
+  --orange: #FF6B1A;
+  --orange-glow: #FF8A3D;
+  --cyan: #087EA4;
+  --cyan-glow: #0E7490;
+  --accent: #1B7A99;
+  --purple: #9D4EFF;
+  --green: #00FF94;
+  --dusk: oklch(54.5% 0.075 259);
+  --pink: #FF4E9C;
+  --amber: #FFB800;
+  --white: #0B1324;
+  --text: #1B2A41;
+  --text-dim: #64748B;
+  --text-muted: #8090A6;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  width: 1280px; height: 720px;
+  overflow: hidden;
+  font-family: 'Rajdhani', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.slide {
+  width: 1280px; height: 720px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* === BACKGROUND GRID === */
+.grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(145,181,232,0.24) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(145,181,232,0.24) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.22;
+}
+.grid-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(247,250,255,0.92) 75%);
+}
+
+/* === CORNER BRACKETS === */
+.corner {
+  position: absolute; width: 32px; height: 32px;
+  border-color: var(--border-glow);
+  border-style: solid;
+}
+.corner.tl { top: 48px; left: 20px; border-width: 2px 0 0 2px; }
+.corner.tr { top: 48px; right: 20px; border-width: 2px 2px 0 0; }
+.corner.bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+.corner.br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+/* === TOP BAR === */
+.topbar {
+  position: absolute; top: 0; left: 0; right: 0; height: 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  background: rgba(255,255,255,0.96);
+  border-bottom: 1px solid var(--border);
+}
+.topbar .brand {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 3px; color: var(--white);
+  text-transform: uppercase;
+}
+.topbar .nav {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px; color: var(--text-dim);
+  letter-spacing: 2px; text-transform: uppercase;
+}
+.topbar .page-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px; color: var(--cyan);
+  font-weight: 700;
+}
+
+/* === TITLES === */
+.title-area {
+  position: absolute; top: 60px; left: 48px; right: 48px;
+}
+.title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 40px; font-weight: 900;
+  color: var(--white);
+  letter-spacing: 2.5px;
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+.title .accent { color: var(--accent); }
+.title-zh {
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 20px; font-weight: 700;
+  color: #1B7A99;
+  letter-spacing: 3px;
+  margin-top: 6px;
+}
+
+/* === HELPER === */
+.flex-row { display: flex; gap: 16px; }
+.col { flex: 1; }
+
+/* === MODELS — BOXED CARDS === */
+.mdl-card {
+  position: absolute; width: 272px; z-index: 2;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 4px;
+  box-shadow: 0 10px 24px rgba(12,28,54,0.08); padding: 16px 18px;
+}
+.mdl-card h3 {
+  margin: 0 0 9px; font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--white);
+}
+.mdl-card div { position: relative; margin: 0 0 6px; padding-left: 17px; font-size: 15.5px; line-height: 1.42; color: var(--text); }
+.mdl-card div::before {
+  content: ''; position: absolute; left: 0; top: 10px; width: 10px; height: 2px; background: var(--accent);
+}
+.mdl-card div.caveat { color: var(--text-dim); }
+.mdl-card div.caveat::before { background: var(--border-glow); }
+#card-chatgpt { left: 48px; top: 170px; }
+#card-grok { left: 344px; top: 170px; }
+#card-glm { left: 640px; top: 170px; }
+#card-claude { left: 936px; top: 170px; }
+#card-openrouter { left: 48px; top: 384px; }
+#card-opencode { left: 344px; top: 384px; }
+#card-chatgpt, #card-grok, #card-glm, #card-claude, #card-openrouter, #card-opencode { min-height: 187px; }
+.bike-under { position: absolute; right: 48px; bottom: 32px; width: 583px; z-index: 0; }
+.bike-under img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 28px rgba(8,44,66,0.30)); }
+</style>
+<title>Slide 06 — Models</title>
+</head>
+<body>
+<div class="slide">
+
+<div class="grid-bg"></div>
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="topbar"><span class="brand">◆ AWAKEN THE AGENT</span><span class="nav">// Models</span><span class="page-num">06 / 24</span></div>
+<div class="title-area"><div class="title">Models — Which To <span class="accent">Choose?</span></div><div class="title-zh">模型：如何选择？</div></div>
+
+<div class="mdl-card" id="card-chatgpt" data-od-id="card-chatgpt">
+  <h3>ChatGPT</h3>
+  <div>Most intelligence per dollar</div>
+  <div>~$25/month goes a long way</div>
+  <div class="caveat">Usage limits reset frequently</div>
+</div>
+
+<div class="mdl-card" id="card-grok" data-od-id="card-grok">
+  <h3>Grok</h3>
+  <div>Available with X subscription</div>
+  <div>Rapidly improving models</div>
+  <div>Grok 4.6 is very capable</div>
+</div>
+
+<div class="mdl-card" id="card-glm" data-od-id="card-glm">
+  <h3>GLM</h3>
+  <div>GLM-5.3 Flash is fast + capable</div>
+  <div>Good low-cost option</div>
+  <div class="caveat">Lower plans can burn through tokens quickly</div>
+</div>
+
+<div class="mdl-card" id="card-openrouter" data-od-id="card-openrouter">
+  <h3>OpenRouter</h3>
+  <div>Access to almost any model</div>
+  <div>Pay-as-you-go API pricing</div>
+  <div>No subscription required</div>
+</div>
+
+<div class="mdl-card" id="card-opencode" data-od-id="card-opencode">
+  <h3>OpenCode Go / Zen</h3>
+  <div>Very inexpensive — from ~$5/month</div>
+  <div>Great for subagents / delegated tasks</div>
+  <div>Zen offers free model options</div>
+</div>
+
+<div class="mdl-card" id="card-claude" data-od-id="card-claude">
+  <h3>Claude</h3>
+  <div>Excellent coding + agent performance</div>
+  <div>Agents use “extra usage”</div>
+  <div class="caveat">Generally the most expensive option</div>
+</div>
+
+<div class="bike-under" data-od-id="art-bike">
+  <img src="../art-bike.png" alt="A jet bike">
+</div>
+
+</div>
+</body>
+</html>
